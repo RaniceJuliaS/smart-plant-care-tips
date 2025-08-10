@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>select_plants</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            background-image: url('img1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: ivory;
+            color: black;
+            border-radius: 5px;
+            margin: 10px;
+            width: auto;
+        }
+        
+        .care-tips {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgb(116, 160, 49);
+            border-radius: 5px;
+            width: 80%;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div class="container">
+            <h1>Select Your Plant!</h1>
+            <button onclick="selectPlant('Rose')">Rose</button>
+            <button onclick="selectPlant('Lily')">Lily</button>
+            <button onclick="selectPlant('Tulip')">Tulip</button>
+            <button onclick="selectPlant('Marigold')">Marigold</button>
+            <button onclick="selectPlant('Jasmine')">Jasmine</button>
+
+            <p id="confirmation-message"></p>
+            <div id="care-tips" class="care-tips" style="display: none;"></div>
+        </div>
+        <script>
+            
+            function selectPlant(plantName) {
+                
+                var message = 'You have selected to grow a ' + plantName + '. Happy Gardening!';
+                document.getElementById('confirmation-message').textContent = message;
+                localStorage.setItem('selectedPlant', plantName);
+                var careTips = getCareTips(plantName);
+                var careTipsDiv = document.getElementById('care-tips');
+                careTipsDiv.textContent = careTips;
+                careTipsDiv.style.display = 'block'; 
+            }
+        
+            
+            function getCareTips(plantName) {
+                if (plantName === 'Rose') {
+                    return 'Roses need plenty of sunlight, well-drained soil, and regular watering. Prune dead branches and provide fertilizer during the growing season.';
+                } else if (plantName === 'Lily') {
+                    return 'Lilies thrive in full sunlight and well-drained soil. Water regularly, but avoid overwatering. Remove faded flowers to promote new growth.';
+                } else if (plantName === 'Tulip') {
+                    return 'Tulips prefer full sunlight and need well-drained soil. Plant the bulbs in the fall for spring blooms. Water moderately.';
+                } else if (plantName === 'Marigold') {
+                    return 'Marigolds grow well in full sunlight and need light, well-drained soil. Water frequently but avoid overwatering. Pinch off dead flowers to encourage new blooms.';
+                } else if (plantName === 'Jasmine') {
+                    return 'Jasmine plants require full sunlight and rich, well-drained soil. Water regularly and prune them to maintain shape. They thrive in warm climates.';
+                } else {
+                    return 'Please select a valid plant.';
+                }
+            }
+        </script>
+        
+        
+    </center>
+</body>
+</html>
